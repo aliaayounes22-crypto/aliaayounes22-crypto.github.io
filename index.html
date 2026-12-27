@@ -6,12 +6,14 @@
   <meta name="description" content="Aliaa Younes — Computer Science student exploring applied AI, data evaluation, computer vision, and software engineering. Explore selected projects, evidence, and experience.">
   <meta name="theme-color" content="#090a12">
   <title>Aliaa Younes — AI & Data Portfolio</title>
-  <link rel="stylesheet" href="styles-v3.css">
+  <link rel="stylesheet" href="styles-v4.css">
   <script src="portfolio.js" defer></script>
+  <script src="playground.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true"><div class="grid-bg"></div><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+  <canvas id="playground-canvas" aria-hidden="true"></canvas>
   <header class="header">
     <div class="nav-shell">
       <a class="brand" href="#home" aria-label="Aliaa Younes home"><span class="brand-text">Aliaa Younes</span></a>
@@ -124,6 +126,21 @@
     </section>
   </main>
   <footer class="wrap footer"><span>© 2026 Aliaa Ehab Mohamed Younes</span><a href="#home">Back to top ↑</a></footer>
+  <aside class="playground" aria-label="Interactive visual playground">
+    <div id="effects-panel" class="effects-panel" hidden>
+      <div class="effects-header"><div><h2>Playground</h2><p>Make the portfolio your own.</p></div><button id="effects-close" type="button" aria-label="Close playground">×</button></div>
+      <div class="effect-options" role="group" aria-label="Ambient effect">
+        <button type="button" data-effect="snow" aria-pressed="true"><span aria-hidden="true">❄</span> Snow</button>
+        <button type="button" data-effect="stars" aria-pressed="false"><span aria-hidden="true">✦</span> Stardust</button>
+        <button type="button" data-effect="off" aria-pressed="false"><span aria-hidden="true">◌</span> Off</button>
+      </div>
+      <label class="effect-density" for="effects-density"><span>Particle density</span><output id="density-value" for="effects-density">Medium</output></label>
+      <input id="effects-density" type="range" min="1" max="3" step="1" value="2" aria-label="Particle density">
+      <p class="effect-hint">Move your cursor to swirl the particles. Tap or click empty space for a burst.</p>
+      <button id="effect-burst" class="effect-burst" type="button">Create a burst <span aria-hidden="true">✳</span></button>
+    </div>
+    <button id="effects-toggle" class="effects-toggle" type="button" aria-expanded="false" aria-controls="effects-panel"><span class="effects-symbol" id="effects-symbol" aria-hidden="true">❄</span><span>Playground</span><span class="effects-state" id="effects-state">Snow</span></button>
+  </aside>
   <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><span class="eyebrow">Project details</span><button class="dialog-close" type="button" aria-label="Close project details">×</button></div><div id="dialog-body"></div></dialog>
 </body>
 </html>
